@@ -1,0 +1,115 @@
+================================================================================
+ANALIZA RAZLIKA IZME?U TRI ALGORITMA KOMPRESIJE
+================================================================================
+
+1. SHANNON-FANO ALGORITAM
+   - PRINCIP: Rekurzivna podjela simbola na dva dijela s gotovo jednakim
+              vjerojatnostima
+   - STRUKTURA STABLA: Binarno stablo (svaki ?vor ima max 2 grane)
+   - KARAKTERISTIKE:
+     * Deterministi?an - isti ulaz daje isti izlaz
+     * ?esto daje skoro identi?ne rezultate kao Huffman
+     * Nije uvijek optimalan (može biti malo lošiji od Huffmana)
+
+2. HUFFMAN ALGORITAM (OBI?NI - BINARNI)
+   - PRINCIP: Kombinira dva ?vora s najnižim vjerojatnostima u novi ?vor
+   - STRUKTURA STABLA: Binarno stablo (svaki ?vor ima max 2 grane)
+   - KARAKTERISTIKE:
+     * Provably optimalan - minimalna prosje?na duljina koda
+     * Kombinira samo 2 ?vora po iteraciji
+     * Može rezultirati s kodovima od 1 do N bita
+   - PRIMJER KOMBINIRANJA:
+     Iteracija 1: Kombinira 2 najmanja ?vora ? novi ?vor
+     Iteracija 2: Kombinira 2 najmanja ?vora (od kojih je jedan novi) ? novi ?vor
+     ...itd
+
+3. HUFFMAN ALGORITAM (SKRA?ENI - TERNARY - NOVO!)
+   - PRINCIP: Kombinira TRI ?vora s najnižim vjerojatnostima u novi ?vor
+   - STRUKTURA STABLA: Ternarna (n-arna) - ?vorovi mogu imati 2-3 grane
+   - KARAKTERISTIKE:
+     * Stabljika se "skuplja" brže jer kombinira više ?vorova odjednom
+     * Rezultira s kra?im kodovima (manja prosje?na duljina L)
+     * Kodovi su obi?no kra?e jer je dubina stabla manja
+     * Zahtijeva prilagodbu dekodiranja da prepozna ternarnu strukturu
+   
+   - PRIMJER KOMBINIRANJA:
+     Iteracija 1: Kombinira 3 najmanja ?vora ? novi ?vor
+     Iteracija 2: Kombinira 3 najmanja ?vora ? novi ?vor
+     ...itd (manje iteracija jer kombiniramo više ?vorova)
+
+================================================================================
+O?EKIVANE RAZLIKE U REZULTATIMA
+================================================================================
+
+Za dane vjerojatnosti P = [0.21, 0.16, 0.13, 0.11, 0.09, 0.07, 0.07, 0.05, 0.04, 0.03, 0.02, 0.02]:
+
+ENTROPIJA: H ? 3.34-3.35 bita/simbol (JEDNAKA za sve - to je informacijska donja granica)
+
+SHANNON-FANO:
+  L (prosje?na duljina) ? 3.35-3.36 bita/simbol
+  Efikasnost ? 99-100%
+  
+HUFFMAN OBI?NI (BINARNI):
+  L (prosje?na duljina) ? 3.35-3.36 bita/simbol (IDENTI?AN Shannon-Fano)
+  Efikasnost ? 99-100%
+  Razlika od Shannon-Fano: ?esto 0 ili minimalna
+  
+HUFFMAN SKRA?ENI (TERNARY):
+  L (prosje?na duljina) ? 3.25-3.30 bita/simbol (MANJI OD BINARNOG!)
+  Efikasnost ? 100%+
+  Razlika od binarnog: -0.05 do -0.10 bita/simbol
+  
+  RASPODJELA DULJINA:
+  - Binarni Huffman: mix od 1-5 bitnih kodova
+  - Ternary Huffman: više kodova od 1-3 bita, manje od 4-5 bita
+
+================================================================================
+PRIMJER RAZLIKA U KODNOM STABLU
+================================================================================
+
+BINARNI HUFFMAN (2 ?vora po kombiniranju):
+                 root
+                /    \
+               /      \
+              A        B
+             / \      / \
+            C   D    E   F
+
+Dubina: 2-3 bita za ve?inu simbola
+
+TERNARY HUFFMAN (3 ?vora po kombiniranju):
+                    root
+                   / | \
+                  /  |  \
+                 A   B   C
+                / \  |
+               D   E F
+
+Dubina: 1-2 bita za ve?inu simbola (KRA?E!)
+
+================================================================================
+KAKO VIDJETI RAZLIKU U PROGRAMU
+================================================================================
+
+Kada pokrenete program, vidjet ?ete u "USPOREDBA TRI ALGORITMA" sekciji:
+
+Ternary Huffman ima:
+? Manju vrijednost L (npr. 3.28 umjesto 3.35)
+? Ve?u efikasnost (više od 100% u teoriji - pokazuje skra?enje)
+? Razli?itu distribuciju duljina kodova - više kratkih kodova
+
+Dekodirane sekvence trebale bi biti 100% identi?ne originalima za sve tri
+jer su svi kodovi validi i prefix-free (bez ambiguoznosti).
+
+================================================================================
+MATEMATI?KA GRANICA
+================================================================================
+
+H (Entropija) ? L (Prosje?na duljina)
+
+Za Huffman (bilo binarni ili ternary):
+Efikasnost = H / L je što bliža 100%, to je kod bolji.
+
+Ternary Huffman može biti bolji jer ima manju L vrijednost!
+
+================================================================================

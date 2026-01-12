@@ -1,0 +1,4 @@
+Entropija H=3.25791
+Shannon-Fano: L=3.29 efikasnost=0.990245 kraft=1 podudaranja=10000
+Huffman: L=3.29 efikasnost=0.990245 kraft=1 podudaranja=10000
+Huffman skraceni: L=3.29 efikasnost=0.990245 kraft=1 podudaranja=10000
