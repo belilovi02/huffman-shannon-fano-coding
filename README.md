@@ -1,4 +1,4 @@
-================================================================================
+
 O okviru ovog programa imamo kodiranja i dekodiranja diskretnog izvora simbola
 pomoću tri različita algoritma: Shannon-Fano, obični Huffman i skraćeni Huffman.
 Prvo se izračunava entropija izvora na osnovu zadanih vjerojatnosti i onda se 
@@ -7,7 +7,6 @@ računa srednja duljina koda, efikasnost i redundancija. Nakon toga, niz odd
 10.000 simbola se kodira i dekodira za sva tri algoritma, a rezultati i 
 usporedbe se spremaju u odgovarajuće .txt fajlee. Na kraju se analiziraju
 i komentiraju finalni rezultati.
-================================================================================
 
 1. SHANNON-FANO ALGORITAM
    - PRINCIP: Rekurzivna podjela simbola na dva dijela s gotovo jednakim
